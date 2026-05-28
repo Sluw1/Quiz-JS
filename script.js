@@ -33,6 +33,7 @@ const questionEl = document.getElementById("question");
 const scoreEl = document.getElementById("score");
 const buttons = document.querySelectorAll(".alt");
 const restartBtn = document.getElementById("restart");
+const alternativesContainer = document.querySelector(".alternatives");
 
 randomizarPerguntas(perguntas);
 
@@ -43,8 +44,9 @@ function carregarPergunta() {
 
     buttons.forEach((btn, i) => {
         btn.textContent = `${String.fromCharCode(65 + i)}. ${q.alternativas[i]}`;
-        btn.className = "alt"; 
         btn.disabled = false;
+
+        btn.classList.remove("correct", "wrong");
     });
 }
 
@@ -54,7 +56,6 @@ buttons.forEach((btn, index) => {
         const letra = String.fromCharCode(65 + index);
         const correta = perguntas[atual].resposta;
 
-        
         buttons.forEach(b => b.disabled = true);
 
         if (letra === correta) {
@@ -63,7 +64,6 @@ buttons.forEach((btn, index) => {
         } else {
             btn.classList.add("wrong");
 
-            
             buttons.forEach((b, i) => {
                 const l = String.fromCharCode(65 + i);
                 if (l === correta) {
@@ -78,16 +78,16 @@ buttons.forEach((btn, index) => {
             atual++;
 
             if (atual < perguntas.length) {
-             carregarPergunta();
+                carregarPergunta();
             } else {
-    questionEl.textContent = "Fim do Quiz!";
+                questionEl.textContent = "Fim do Quiz!";
 
-    document.querySelector(".alternatives").innerHTML = "";
+                scoreEl.textContent = `Você acertou ${pontos} de ${perguntas.length}`;
 
-    scoreEl.textContent = `Você acertou ${pontos} de ${perguntas.length}`;
+                alternativesContainer.style.display = "none";
 
-    restartBtn.style.display = "block";
-}
+                restartBtn.style.display = "block";
+            }
         }, 1000);
     });
 });
@@ -106,14 +106,12 @@ restartBtn.addEventListener("click", () => {
     randomizarPerguntas(perguntas);
 
     scoreEl.textContent = "Pontuação: 0";
-    questionEl.textContent = "";
-
-    const container = document.querySelector(".alternatives");
-    container.style.display = "flex";
-
-        carregarPergunta();
 
     restartBtn.style.display = "none";
+
+    alternativesContainer.style.display = "flex";
+
+    carregarPergunta();
 });
 
 carregarPergunta();
