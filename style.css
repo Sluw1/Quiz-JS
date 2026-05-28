@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000014;
+    font-family: Arial, sans-serif;
+}
+
+.quiz-container {
+    width: 500px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+
+.top-bar {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-weight: bold;
+    color: white;
+}
+
+
+#question {
+    text-align: center;
+    color: rgb(255, 255, 255);
+    margin-top: 40px;
+}
+
+
+.alternatives {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.alt {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.6);
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.alt:hover {
+    background: rgba(255,255,255,0.9);
+}
+
+
+.alt.correct {
+    background: #2ecc71 !important;
+    color: white;
+    font-weight: bold;
+}
+
+.alt.wrong {
+    background: #e74c3c !important;
+    color: white;
+    font-weight: bold;
+}
+
+
+.alt:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.alt:active {
+    transform: scale(0.98);
+}
+
+#restart {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.8);
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+#restart:hover {
+    background: white;
+}
